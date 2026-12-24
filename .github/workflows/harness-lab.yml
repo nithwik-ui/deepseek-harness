@@ -1,0 +1,90 @@
+name: Harness lab
+on:
+  push:
+    branches: ['feat/phase-0-5-stabilization']
+  pull_request:
+    paths: ['harness-lab/**', '.github/workflows/harness-lab.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  DSH_TELEMETRY_DISABLED: '1'
+  DSH_GATE_CONCURRENCY: '1'
+jobs:
+  offline:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Test graders and compare independent runs
+        shell: pwsh
+        run: |
+          node --test harness-lab/tests/runner.test.mjs harness-lab/tests/shards.test.mjs
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node harness-lab/src/run.mjs --self-test > one.json
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node harness-lab/src/run.mjs --self-test > two.json
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node harness-lab/src/compare.mjs one.json two.json
+  windows-baseline:
+    if: github.event_name != 'pull_request'
+    runs-on: windows-latest
+    needs: offline
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - uses: pnpm/action-setup@v5.0.0
+      - run: Add-Content -Path $env:GITHUB_ENV -Value "DSH_HOME=$env:RUNNER_TEMP\lab-home"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build
+      - run: pnpm dsh --help
+      - run: pnpm exec vitest run packages/guard/repeat-tool-reminder/tests/repeat-tool-reminder.spec.ts packages/llm/llm-retry/tests/transport-recovery.spec.ts --maxWorkers=1
+      - run: pnpm run test:e2e packages/session/session-checkpoint-policy/tests/crash-recovery.e2e.ts --maxWorkers=1
+      - run: pnpm run test:snapshot snapshots/session/headless.snapshot.ts -t apply-patch-update --maxWorkers=1
+  broader:
+    if: github.event_name == 'workflow_dispatch'
+    needs: offline
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - uses: pnpm/action-setup@v5.0.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build:native-system
+      - run: node harness-lab/src/shards.mjs --only ${{ matrix.shard }}
+      - if: always()
+        uses: actions/upload-artifact@v7.0.1
+        with:
+          name: unit-summary-${{ matrix.shard }}
+          path: harness-lab/raw/units/*/*.json
+          if-no-files-found: error
