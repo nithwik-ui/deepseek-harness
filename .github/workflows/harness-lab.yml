@@ -8,6 +8,7 @@ on:
 permissions:
   contents: read
 env:
+  DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER: ${{ vars.DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER }}
   DSH_TELEMETRY_DISABLED: '1'
   DSH_GATE_CONCURRENCY: '1'
 jobs:
@@ -58,14 +59,19 @@ jobs:
       - run: pnpm run build
       - run: pnpm dsh --help
       - run: pnpm exec vitest run packages/guard/repeat-tool-reminder/tests/repeat-tool-reminder.spec.ts packages/llm/llm-retry/tests/transport-recovery.spec.ts --maxWorkers=1
-      - run: pnpm run test:e2e packages/session/session-checkpoint-policy/tests/crash-recovery.e2e.ts --maxWorkers=1
-      - run: pnpm run test:snapshot snapshots/session/headless.snapshot.ts -t apply-patch-update --maxWorkers=1
+      - name: Replay a cross-platform headless turn
+        env:
+          DSH_EXAMPLE_MODE: lib
+        run: |
+          pnpm run test:snapshot snapshots/session/headless.snapshot.ts -t 'replays text-turn through' --maxWorkers=1 --reporter=json --outputFile=turn.json
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ((Get-Content -Raw turn.json | ConvertFrom-Json).numPassedTests -ne 1) { throw 'Missing Windows replay' }
   broader:
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[lab-full]'))
     needs: offline
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 6
       matrix:
         shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
     runs-on: ubuntu-latest
@@ -81,7 +87,7 @@ jobs:
       - uses: pnpm/action-setup@v5.0.0
       - run: pnpm install --frozen-lockfile
       - run: pnpm run build:native-system
-      - run: node harness-lab/src/shards.mjs --workers 2 --only ${{ matrix.shard }}
+      - run: pnpm exec node harness-lab/src/shards.mjs --workers 2 --only ${{ matrix.shard }}
       - if: always()
         uses: actions/upload-artifact@v7.0.1
         with:
@@ -96,6 +102,7 @@ jobs:
     timeout-minutes: 120
     env:
       DSH_SNAPSHOT: replay
+      DSH_EXAMPLE_MODE: lib
       NODE_OPTIONS: --max-old-space-size=7168
     steps:
       - uses: actions/checkout@v7.0.1
@@ -108,7 +115,11 @@ jobs:
       - uses: pnpm/action-setup@v5.0.0
       - run: pnpm install --frozen-lockfile
       - run: pnpm run build
+      - run: pnpm run test:e2e packages/session/session-checkpoint-policy/tests/crash-recovery.e2e.ts --maxWorkers=1
+        env:
+          DSH_EXAMPLE_MODE: lib
       - run: pnpm run verify-doc-graphs
+        if: ${{ !cancelled() }}
       - run: pnpm run test:expected --maxWorkers=2
         if: ${{ !cancelled() }}
       - run: pnpm run test:snapshot --maxWorkers=2
@@ -134,7 +145,7 @@ jobs:
           git diff --exit-code e018ed8b99eca2bef24dcd5299146e4e9ab002c4 HEAD -- . ':(exclude)harness-lab' ':(exclude).github/workflows/harness-lab.yml'
       - run: pnpm install --frozen-lockfile
       - run: pnpm run build:native-system
-      - name: Compare the interrupted run's 11 outstanding files on one machine
+      - name: Compare outstanding files on one machine
         shell: bash
         run: |
           set -eu
@@ -150,7 +161,11 @@ jobs:
             packages/computer-use/cua-windows/tests/native-runtime.spec.ts
             packages/client/ui-primitives/tests/markdown-math.client.spec.ts
             scripts/release/pack.spec.ts
-
+            scripts/typescript-compiler.spec.ts
+            scripts/verify-exec-host-functions.spec.ts
+            scripts/ci-workflow.spec.ts
+            packages/experimental/exec-host/tests/sandbox.spec.ts
+            packages/shell/tool-pwsh-persistent/tests/loader-composition.spec.ts
           )
           candidate=$(git rev-parse HEAD)
           result=0
@@ -158,6 +173,6 @@ jobs:
             git switch --detach "$ref"
             export DSH_HOME="$RUNNER_TEMP/profile-$ref"
             echo "Checking $ref"
-            node node_modules/vitest/vitest.mjs run --maxWorkers=1 --reporter=default --reporter=json --outputFile.json="$RUNNER_TEMP/$ref.json" "${files[@]}" || result=1
+            pnpm exec vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile.json="$RUNNER_TEMP/$ref.json" "${files[@]}" || result=1
           done
           exit "$result"

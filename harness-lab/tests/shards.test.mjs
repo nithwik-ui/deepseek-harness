@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { resolve } from 'node:path'
-import { selection, summarize, reusable } from '../src/shards.mjs'
+import { pnpmPath, selection, summarize, reusable } from '../src/shards.mjs'
 const data = {
   numPassedTests: 2,
   numFailedTests: 0,
@@ -31,7 +31,10 @@ test('reject missing and empty evidence', () => {
 test('record failed suite with no failing assertions and nonzero process exits', () => {
   assert.equal(summarize(data, 1).status, 'FAIL')
   assert.equal(summarize({ ...data, success: false }, 0).status, 'FAIL')
-  const result = summarize({ ...data, testResults: [{ ...data.testResults[0], status: 'failed' }] }, 0)
+  const result = summarize(
+    { ...data, testResults: [{ ...data.testResults[0], status: 'failed' }] },
+    0,
+  )
   assert.equal(result.status, 'FAIL')
   assert.deepEqual(result.failures, ['unit.spec.ts'])
 })
@@ -49,4 +52,9 @@ test('resume accepts only successful completed groups for the same tree and opti
     { failures: ['fail'] },
   ])
     assert.ok(!reusable({ ...ok, ...mod }, 'aa', '2/4'))
+})
+
+test('require the pnpm entrypoint used by build-tool tests', () => {
+  assert.throws(() => pnpmPath({}), /pnpm exec/)
+  assert.equal(pnpmPath({ npm_execpath: '/bin/pnpm' }), '/bin/pnpm')
 })

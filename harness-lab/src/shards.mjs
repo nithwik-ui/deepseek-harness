@@ -45,7 +45,8 @@ export function summarize(data, exit) {
     .map((r) => relative(root, r.name).replaceAll('\\', '/'))
   if (failures.some((name) => !name || name.startsWith('..') || name.includes(':')))
     throw Error('Invalid suite path')
-  const status = exit === 0 && data.success === true && !failed && !failures.length ? 'PASS' : 'FAIL'
+  const status =
+    exit === 0 && data.success === true && !failed && !failures.length ? 'PASS' : 'FAIL'
   return {
     status,
     files: data.testResults.length,
@@ -70,6 +71,10 @@ export function reusable(record, key, shard) {
     record.failures?.length === 0
   )
 }
+export function pnpmPath(env) {
+  if (!env.npm_execpath) throw Error('Launch with pnpm exec node harness-lab/src/shards.mjs')
+  return env.npm_execpath
+}
 function main() {
   const { count, only, workers, resume } = selection(process.argv.slice(2))
   const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim()
@@ -78,6 +83,7 @@ function main() {
   const tree = git('rev-parse', 'HEAD^{tree}')
   const input = {
     tree,
+    pnpm: createHash('sha256').update(pnpmPath(process.env)).digest('hex'),
     count,
     workers,
     platform: process.platform,
@@ -87,7 +93,12 @@ function main() {
   const key = createHash('sha256').update(JSON.stringify(input)).digest('hex')
   const directory = resolve(root, 'harness-lab/raw/units', key)
   mkdirSync(directory, { recursive: true })
-  const env = { PATH: process.env.PATH, DSH_TELEMETRY_DISABLED: '1', NO_COLOR: '1' }
+  const env = {
+    npm_execpath: pnpmPath(process.env),
+    PATH: process.env.PATH,
+    DSH_TELEMETRY_DISABLED: '1',
+    NO_COLOR: '1',
+  }
   for (const k of [
     'HOME',
     'USERPROFILE',
@@ -140,7 +151,9 @@ function main() {
       encoding: 'utf8',
       maxBuffer: 64 * 1024 * 1024,
     })
-    writeFileSync(raw + '.log', (result.stdout ?? '') + (result.stderr ?? ''), { mode: 0o600 })
+    writeFileSync(raw + '.log', (result.stdout ?? '') + (result.stderr ?? ''), {
+      mode: 0o600,
+    })
     let summary
     try {
       summary = summarize(JSON.parse(readFileSync(raw, 'utf8')), result.status)
@@ -161,7 +174,10 @@ function main() {
     writeFileSync(out + '.tmp', JSON.stringify(record, null, 2) + '\n')
     renameSync(out + '.tmp', out)
     console.log('End', shard, summary.status, summary.passed, summary.failed)
-    if (summary.status !== 'PASS') process.exitCode = 1
+    if (summary.status !== 'PASS') {
+      console.error(summary.failures ?? summary.reason)
+      process.exitCode = 1
+    }
   }
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main()
