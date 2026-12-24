@@ -18,8 +18,8 @@ Linux x64, Node v24.24.0, Git 2.56.1. Base e018ed8b99eca2bef24dcd5299146e4e9ab00
 | FIXTURE_SELF_TEST | PASS | 12 positive and 12 negative controls matched twice in fresh directories. |
 | LIVE_MODEL | NOT_RUN | No paid requests. No measured model quality, token consumption or cost. |
 | Windows and graphical browser | NOT_RUN | Linux x64 only. Web check covered HTTP startup, not rendering or interactions. |
-| Whole upstream unit suite | PARTIAL | In progress. Some files still fail after isolated retries, including an experimental execution-host refusal assertion. Do not rely on that feature for isolation. |
-| Documentation | PARTIAL | The new README pair passes its scoped check. Broader checks still in progress. |
+| Whole upstream unit suite | PARTIAL | Execution workspace disconnected before the final summary. At 11:10 IST, 66 files had reported failures, 51 had completed isolated reruns, 40 of those passed and 11 remained unresolved. These are provisional file counts, not a suite pass rate. An experimental execution-host test expected refusal and observed allowance. Keep that feature out of any trusted isolation boundary until independently verified. |
+| Documentation | PARTIAL | Initial doc-sync run had 39 of 43 gates pass. Follow-up checks confirmed 1,266 bilingual pairs, 9 CLI help pages and 5,926 internal fragment references. The documentation graph check exceeded available memory and remained unresolved after retries. No green aggregate rerun. |
 
 ## Environment notes
 
