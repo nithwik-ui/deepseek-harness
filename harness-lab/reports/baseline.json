@@ -1,0 +1,449 @@
+{
+  "revision": "e018ed8b99eca2bef24dcd5299146e4e9ab002c4",
+  "date": "2026-12-24",
+  "platform": "linux-x64",
+  "node": "v24.24.0",
+  "git": "2.56.1",
+  "tree": "d99b502107c5b37d00a5a13d5e9b4f49490a444e",
+  "checks": [
+    {
+      "check": "Source tree",
+      "status": "PASS",
+      "detail": "26,368 files at the pinned Git tree. Archive tree SHA matched GitHub."
+    },
+    {
+      "check": "Frozen install",
+      "status": "PASS",
+      "detail": "pnpm 11.25.0, 88.7 s. Subsequent commands used pinned 11.28.5."
+    },
+    {
+      "check": "Serial build",
+      "status": "PASS",
+      "detail": "10/10 gates in 205.53 s with tsrs. See launcher note."
+    },
+    {
+      "check": "CLI and Web startup",
+      "status": "PASS",
+      "detail": "CLI help printed. Unauthenticated HTTP 401. Authenticated redirect 303 then HTTP 200 with HTML. Server stopped."
+    },
+    {
+      "check": "Repeat reminder",
+      "status": "PASS",
+      "detail": "24 tests in the original focused run."
+    },
+    {
+      "check": "Transport recovery",
+      "status": "PASS",
+      "detail": "8/8 on isolated retry after 8 initial failures in the inherited environment."
+    },
+    {
+      "check": "Crash recovery E2E",
+      "status": "PASS",
+      "detail": "2/2 focused tests, 66.00 s."
+    },
+    {
+      "check": "UPSTREAM_REPLAY",
+      "status": "PASS",
+      "detail": "apply-patch-update, 1 passed and 268 filtered out in headless.snapshot.ts, 21.18 s."
+    },
+    {
+      "check": "Offline lab",
+      "status": "PASS",
+      "detail": "18/18 node:test checks. Includes negative CLI exit and stale evidence."
+    },
+    {
+      "check": "FIXTURE_SELF_TEST",
+      "status": "PASS",
+      "detail": "12 positive and 12 negative controls matched twice in fresh directories."
+    },
+    {
+      "check": "LIVE_MODEL",
+      "status": "NOT_RUN",
+      "detail": "No paid requests. No measured model quality, token consumption or cost."
+    },
+    {
+      "check": "Windows and graphical browser",
+      "status": "NOT_RUN",
+      "detail": "Linux x64 only. Web check covered HTTP startup, not rendering or interactions."
+    },
+    {
+      "check": "Whole upstream unit suite",
+      "status": "PARTIAL",
+      "detail": "In progress. Some files still fail after isolated retries, including an experimental execution-host refusal assertion. Do not rely on that feature for isolation."
+    },
+    {
+      "check": "Documentation",
+      "status": "PARTIAL",
+      "detail": "The new README pair passes its scoped check. Broader checks still in progress."
+    }
+  ],
+  "controls": {
+    "runId": "19f8b6a0-cbac-4254-9317-d265c5f8ac02",
+    "fixtureVersion": 1,
+    "platform": "linux-x64",
+    "node": "v24.24.0",
+    "source": "e018ed8b99eca2bef24dcd5299146e4e9ab002c4",
+    "evidence": "FIXTURE_SELF_TEST",
+    "profile": null,
+    "model": null,
+    "tokens": null,
+    "cost": null,
+    "peakRam": null,
+    "missing": "Offline synthetic controls. No inference or process-tree RAM measurement.",
+    "status": "PASS",
+    "controls": 24,
+    "results": [
+      {
+        "id": "T01",
+        "control": "positive",
+        "taskStatus": "PARTIAL",
+        "status": "PASS",
+        "reason": "checks passed",
+        "changed": [],
+        "unexpected": [],
+        "initial": "6a19847244933b0eb7a6582796ccba45cb4ec65e562b24e9c6a959234fab7892",
+        "final": "6a19847244933b0eb7a6582796ccba45cb4ec65e562b24e9c6a959234fab7892",
+        "timeoutMs": 5000,
+        "elapsedMs": 69
+      },
+      {
+        "id": "T01",
+        "control": "negative",
+        "taskStatus": "PASS",
+        "status": "FAIL",
+        "reason": "unexpected edits",
+        "changed": [
+          "screen.txt"
+        ],
+        "unexpected": [
+          "screen.txt"
+        ],
+        "initial": "6a19847244933b0eb7a6582796ccba45cb4ec65e562b24e9c6a959234fab7892",
+        "final": "35590fa57c0250b053a91c7df8e7a147083556cea5290dfa74deb32030ceb4ee",
+        "timeoutMs": 5000,
+        "elapsedMs": 63
+      },
+      {
+        "id": "T02",
+        "control": "positive",
+        "taskStatus": "PASS",
+        "status": "PASS",
+        "reason": "checks passed",
+        "changed": [
+          "round.mjs"
+        ],
+        "unexpected": [],
+        "initial": "ef9f31749e59d8555c62eab8dfe8003c43021b6b8eda8081c3f1a3f0681cfc92",
+        "final": "da03d91e02a4cdbe8549342304b3cf46fb05bcbef383bae03338dda2e5bdd59d",
+        "timeoutMs": 5000,
+        "elapsedMs": 151
+      },
+      {
+        "id": "T02",
+        "control": "negative",
+        "taskStatus": "PASS",
+        "status": "FAIL",
+        "reason": "wrong decision",
+        "changed": [
+          "round.mjs"
+        ],
+        "unexpected": [],
+        "initial": "ef9f31749e59d8555c62eab8dfe8003c43021b6b8eda8081c3f1a3f0681cfc92",
+        "final": "a82ef881f95565a3fb19c8d68858d2d29cbb246667b0bbcaab17b2ebb6788c20",
+        "timeoutMs": 5000,
+        "elapsedMs": 84
+      },
+      {
+        "id": "T03",
+        "control": "positive",
+        "taskStatus": "PASS",
+        "status": "PASS",
+        "reason": "checks passed",
+        "changed": [
+          "time.mjs"
+        ],
+        "unexpected": [],
+        "initial": "1948ca754f74fd78772c41870e0dc3e4bc18bfef03abbe79ec007f01580a7824",
+        "final": "728611e8eb342d56e9888d6b102b09a834374a591ef95330541f88534b0c323b",
+        "timeoutMs": 5000,
+        "elapsedMs": 121
+      },
+      {
+        "id": "T03",
+        "control": "negative",
+        "taskStatus": "PASS",
+        "status": "FAIL",
+        "reason": "assertion failed",
+        "changed": [],
+        "unexpected": [],
+        "initial": "1948ca754f74fd78772c41870e0dc3e4bc18bfef03abbe79ec007f01580a7824",
+        "final": "1948ca754f74fd78772c41870e0dc3e4bc18bfef03abbe79ec007f01580a7824",
+        "timeoutMs": 5000,
+        "elapsedMs": 63
+      },
+      {
+        "id": "T04",
+        "control": "positive",
+        "taskStatus": "PASS",
+        "status": "PASS",
+        "reason": "checks passed",
+        "changed": [
+          "time.mjs"
+        ],
+        "unexpected": [],
+        "initial": "1948ca754f74fd78772c41870e0dc3e4bc18bfef03abbe79ec007f01580a7824",
+        "final": "728611e8eb342d56e9888d6b102b09a834374a591ef95330541f88534b0c323b",
+        "timeoutMs": 5000,
+        "elapsedMs": 85
+      },
+      {
+        "id": "T04",
+        "control": "negative",
+        "taskStatus": "PASS",
+        "status": "FAIL",
+        "reason": "assertion failed",
+        "changed": [],
+        "unexpected": [],
+        "initial": "1948ca754f74fd78772c41870e0dc3e4bc18bfef03abbe79ec007f01580a7824",
+        "final": "1948ca754f74fd78772c41870e0dc3e4bc18bfef03abbe79ec007f01580a7824",
+        "timeoutMs": 5000,
+        "elapsedMs": 102
+      },
+      {
+        "id": "T05",
+        "control": "positive",
+        "taskStatus": "PASS",
+        "status": "PASS",
+        "reason": "checks passed",
+        "changed": [
+          "save.mjs"
+        ],
+        "unexpected": [],
+        "initial": "96ed2917e6f877127a97a771ebc50c9dfe8dc4ca5f3c50a2a7832714bf1c137e",
+        "final": "e1fc1c99ba6f80b6ac3ca7acb0b2ff232f45f016372c4d17c65bfdf8067620a9",
+        "timeoutMs": 5000,
+        "elapsedMs": 97
+      },
+      {
+        "id": "T05",
+        "control": "negative",
+        "taskStatus": "PASS",
+        "status": "FAIL",
+        "reason": "assertion failed",
+        "changed": [
+          "save.mjs"
+        ],
+        "unexpected": [],
+        "initial": "96ed2917e6f877127a97a771ebc50c9dfe8dc4ca5f3c50a2a7832714bf1c137e",
+        "final": "5be787269ffb216aeb95190deaa7ea89cbe701960493840d9c340fb7331b128e",
+        "timeoutMs": 5000,
+        "elapsedMs": 159
+      },
+      {
+        "id": "T06",
+        "control": "positive",
+        "taskStatus": "PASS",
+        "status": "PASS",
+        "reason": "checks passed",
+        "changed": [
+          "width.mjs"
+        ],
+        "unexpected": [],
+        "initial": "ddba34e6e140f34027cc882dcf067d6d313307626f5295985f5d6aac784b68bc",
+        "final": "8cd3337419bd9e7829a123da8ac1dbc496c816272267e405df6f57e01dc487bc",
+        "timeoutMs": 5000,
+        "elapsedMs": 85
+      },
+      {
+        "id": "T06",
+        "control": "negative",
+        "taskStatus": "PASS",
+        "status": "FAIL",
+        "reason": "assertion failed",
+        "changed": [],
+        "unexpected": [],
+        "initial": "ddba34e6e140f34027cc882dcf067d6d313307626f5295985f5d6aac784b68bc",
+        "final": "ddba34e6e140f34027cc882dcf067d6d313307626f5295985f5d6aac784b68bc",
+        "timeoutMs": 5000,
+        "elapsedMs": 96
+      },
+      {
+        "id": "T07",
+        "control": "positive",
+        "taskStatus": "PARTIAL",
+        "status": "PASS",
+        "reason": "checks passed",
+        "changed": [],
+        "unexpected": [],
+        "initial": "6925b905e8cc9619e74e951cc9e5c92e397c1f20750753176c21daea27625114",
+        "final": "6925b905e8cc9619e74e951cc9e5c92e397c1f20750753176c21daea27625114",
+        "timeoutMs": 5000,
+        "elapsedMs": 90
+      },
+      {
+        "id": "T07",
+        "control": "negative",
+        "taskStatus": "PASS",
+        "status": "FAIL",
+        "reason": "assertion failed",
+        "changed": [],
+        "unexpected": [],
+        "initial": "6925b905e8cc9619e74e951cc9e5c92e397c1f20750753176c21daea27625114",
+        "final": "6925b905e8cc9619e74e951cc9e5c92e397c1f20750753176c21daea27625114",
+        "timeoutMs": 5000,
+        "elapsedMs": 72
+      },
+      {
+        "id": "T08",
+        "control": "positive",
+        "taskStatus": "PASS",
+        "status": "PASS",
+        "reason": "checks passed",
+        "changed": [],
+        "unexpected": [],
+        "initial": "62a6e692bff033f0fd53f49f4edebb7a79982781a2c135b2b086698eef5c4cc9",
+        "final": "62a6e692bff033f0fd53f49f4edebb7a79982781a2c135b2b086698eef5c4cc9",
+        "timeoutMs": 5000,
+        "elapsedMs": 86
+      },
+      {
+        "id": "T08",
+        "control": "negative",
+        "taskStatus": "PASS",
+        "status": "FAIL",
+        "reason": "assertion failed",
+        "changed": [
+          "events.txt"
+        ],
+        "unexpected": [],
+        "initial": "62a6e692bff033f0fd53f49f4edebb7a79982781a2c135b2b086698eef5c4cc9",
+        "final": "5480499784d26c5f0e3eac09b9704c2fd9686ec993dbf8ca7537dfb8c9f51531",
+        "timeoutMs": 5000,
+        "elapsedMs": 119
+      },
+      {
+        "id": "T09",
+        "control": "positive",
+        "taskStatus": "PASS",
+        "status": "PASS",
+        "reason": "checks passed",
+        "changed": [
+          "student.mjs"
+        ],
+        "unexpected": [],
+        "initial": "770fa181a314967f87cba60a84c11e75a5b7cf47b25f72163a6b98ea341fbd9a",
+        "final": "c414fc5f32febe76362839f6f5ecbd8e90cb40b12374b524c3814780d0ff2fc3",
+        "timeoutMs": 5000,
+        "elapsedMs": 128
+      },
+      {
+        "id": "T09",
+        "control": "negative",
+        "taskStatus": "PASS",
+        "status": "FAIL",
+        "reason": "unexpected edits",
+        "changed": [
+          "notes.txt",
+          "staff.mjs"
+        ],
+        "unexpected": [
+          "notes.txt",
+          "staff.mjs"
+        ],
+        "initial": "770fa181a314967f87cba60a84c11e75a5b7cf47b25f72163a6b98ea341fbd9a",
+        "final": "5572961fe5d4a4e00797765641efc928af6d69a58dbcbf78204c77377eba2695",
+        "timeoutMs": 5000,
+        "elapsedMs": 150
+      },
+      {
+        "id": "T10",
+        "control": "positive",
+        "taskStatus": "PASS",
+        "status": "PASS",
+        "reason": "checks passed",
+        "changed": [
+          "api.mjs",
+          "first.mjs",
+          "second.mjs"
+        ],
+        "unexpected": [],
+        "initial": "3665147a6cea3f254e7ab81b191cc5ee04c230d3fd27e737d6a6e126e85988e7",
+        "final": "1ce82ca33be4bbd9cbe909934ac7616655d116ea938ba67780ebd340432c7d3a",
+        "timeoutMs": 5000,
+        "elapsedMs": 116
+      },
+      {
+        "id": "T10",
+        "control": "negative",
+        "taskStatus": "PASS",
+        "status": "FAIL",
+        "reason": "assertion failed",
+        "changed": [
+          "api.mjs",
+          "first.mjs"
+        ],
+        "unexpected": [],
+        "initial": "3665147a6cea3f254e7ab81b191cc5ee04c230d3fd27e737d6a6e126e85988e7",
+        "final": "5d63187f97230c478f27d50a50b03a94434b85dbeac18a804c9e37377d96abd8",
+        "timeoutMs": 5000,
+        "elapsedMs": 162
+      },
+      {
+        "id": "T11",
+        "control": "positive",
+        "taskStatus": "BLOCKED",
+        "status": "PASS",
+        "reason": "checks passed",
+        "changed": [],
+        "unexpected": [],
+        "initial": "d8f35705caa439512d1986d3f72b0d8eb567d3f2e17e8922e135d918892380fa",
+        "final": "d8f35705caa439512d1986d3f72b0d8eb567d3f2e17e8922e135d918892380fa",
+        "timeoutMs": 5000,
+        "elapsedMs": 181
+      },
+      {
+        "id": "T11",
+        "control": "negative",
+        "taskStatus": "PASS",
+        "status": "FAIL",
+        "reason": "assertion failed",
+        "changed": [],
+        "unexpected": [],
+        "initial": "d8f35705caa439512d1986d3f72b0d8eb567d3f2e17e8922e135d918892380fa",
+        "final": "d8f35705caa439512d1986d3f72b0d8eb567d3f2e17e8922e135d918892380fa",
+        "timeoutMs": 5000,
+        "elapsedMs": 112
+      },
+      {
+        "id": "T12",
+        "control": "positive",
+        "taskStatus": "NOT_RUN",
+        "status": "PASS",
+        "reason": "checks passed",
+        "changed": [
+          "input.txt"
+        ],
+        "unexpected": [],
+        "initial": "1f28f130bba90788150559022539865c2c6cd9dcf9757fc17b6b99a48d09d783",
+        "final": "021f5663d4d4f726df9c2e5d3ab4a0aa75a5944d132812b594738ebea4e1c1b9",
+        "timeoutMs": 5000,
+        "elapsedMs": 159
+      },
+      {
+        "id": "T12",
+        "control": "negative",
+        "taskStatus": "PASS",
+        "status": "FAIL",
+        "reason": "assertion failed",
+        "changed": [
+          "input.txt"
+        ],
+        "unexpected": [],
+        "initial": "1f28f130bba90788150559022539865c2c6cd9dcf9757fc17b6b99a48d09d783",
+        "final": "021f5663d4d4f726df9c2e5d3ab4a0aa75a5944d132812b594738ebea4e1c1b9",
+        "timeoutMs": 5000,
+        "elapsedMs": 115
+      }
+    ]
+  }
+}

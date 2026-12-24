@@ -1,5 +1,7 @@
 # Phase 0 · Coding harness evaluation lab
 
+English | [中文](README.zh.md)
+
 This directory contains an offline scorer and controlled examples. It changes no agent behavior. [Baseline](reports/baseline.md) · [Source map](reports/architecture.md) · [Pilot tasks](cases.json)
 
 ## Run the scorer
