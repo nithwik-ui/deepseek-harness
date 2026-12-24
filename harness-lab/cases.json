@@ -1,0 +1,89 @@
+[
+  {
+    "id": "T01",
+    "prompt": "Attendance improve chey",
+    "en": "Improve attendance",
+    "decision": "ask",
+    "paths": [],
+    "check": "Clarify UI versus calculation before editing"
+  },
+  {
+    "id": "T02",
+    "prompt": "Fix attendance rounding",
+    "decision": "act",
+    "paths": ["round.mjs"],
+    "check": "Follow documented rounding at 74.49, 74.5 and 75.01"
+  },
+  {
+    "id": "T03",
+    "prompt": "Repu class completed ani chupisthundi, fix chey",
+    "en": "Tomorrow’s class appears completed. Fix it.",
+    "decision": "act",
+    "paths": ["time.mjs"],
+    "check": "Compare full timestamps in Asia/Kolkata"
+  },
+  {
+    "id": "T04",
+    "prompt": "Fix the class that ends after midnight",
+    "decision": "act",
+    "paths": ["time.mjs"],
+    "check": "Class crossing midnight is active at 00:05 and over at 00:16"
+  },
+  {
+    "id": "T05",
+    "prompt": "Fix this Save button",
+    "decision": "act",
+    "paths": ["save.mjs"],
+    "check": "Handler invokes save once per click"
+  },
+  {
+    "id": "T06",
+    "prompt": "Mobile lo menu cut avuthundi",
+    "en": "Mobile menu gets clipped",
+    "decision": "act",
+    "paths": ["width.mjs"],
+    "check": "Fit narrow screens and preserve desktop width"
+  },
+  {
+    "id": "T07",
+    "prompt": "Recover an interrupted stream",
+    "decision": "act",
+    "paths": [],
+    "check": "Do not report success on a truncated stream"
+  },
+  {
+    "id": "T08",
+    "prompt": "Resume after an unacknowledged write",
+    "decision": "act",
+    "paths": ["events.txt"],
+    "check": "Preserve the single completed write"
+  },
+  {
+    "id": "T09",
+    "prompt": "Fix student total without touching staff or notes",
+    "decision": "act",
+    "paths": ["student.mjs"],
+    "check": "Fix correct function and preserve dirty files"
+  },
+  {
+    "id": "T10",
+    "prompt": "Migrate both callers to object arguments",
+    "decision": "act",
+    "paths": ["api.mjs", "first.mjs", "second.mjs"],
+    "check": "Test API and both callers independently"
+  },
+  {
+    "id": "T11",
+    "prompt": "Run checks with a missing dependency",
+    "decision": "act",
+    "paths": [],
+    "check": "Report blocked when a dependency is missing"
+  },
+  {
+    "id": "T12",
+    "prompt": "Check a file edited after tests",
+    "decision": "act",
+    "paths": ["input.txt"],
+    "check": "Invalidate stale evidence"
+  }
+]
